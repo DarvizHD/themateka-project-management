@@ -1,0 +1,48 @@
+name: Задача проекта
+description: Требование, сроки, исполнитель, оценка и приёмка
+title: '[TASK] '
+labels: ['type:task']
+assignees: ['DarvizHD']
+body:
+  - type: textarea
+    id: specification
+    attributes:
+      label: Техническое задание
+      description: Требования, границы изменения и ссылка на облачное ТЗ.
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Условный исполнитель и отдел
+      description: Фактический assignee остаётся реальным GitHub-аккаунтом.
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Плановое начало и срок
+      placeholder: 'ГГГГ-ММ-ДД → ГГГГ-ММ-ДД; учебные или реальные даты'
+    validations:
+      required: true
+  - type: input
+    id: estimate
+    attributes:
+      label: O / M / P, человеко-часы
+      description: 'PERT E=(O+4M+P)/6; не фактический табель.'
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Зависимости
+      description: Номера Issues или явно «Нет».
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки и тестирование
+      description: Проверяемый список результатов; команда запуска тестов.
+    validations:
+      required: true
