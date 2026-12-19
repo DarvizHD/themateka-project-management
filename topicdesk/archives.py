@@ -14,6 +14,7 @@ MAX_UPLOAD = 10 * 1024**2
 MAX_TOTAL = 20 * 1024**2
 MAX_TEXT = 512 * 1024
 MAX_DOCS = 200
+MAX_ENTRIES = 2 * MAX_DOCS
 EXTENSIONS = {".txt", ".md"}
 INVALID_SEGMENT = re.compile(r'[\x00-\x1f<>:"|?*]|[. ]$')
 RESERVED_NAMES = {"con", "prn", "aux", "nul", "conin$", "conout$"} | {
@@ -78,7 +79,7 @@ def read_archive(raw_zip: bytes) -> Corpus:
     try:
         with ZipFile(BytesIO(raw_zip)) as archive:
             entries = archive.infolist()
-            if len(entries) > 2 * MAX_DOCS:
+            if len(entries) > MAX_ENTRIES:
                 raise UserError("В ZIP допускается не более 400 записей, включая папки.", 413)
             for entry in entries:
                 name = _name(entry.orig_filename)
