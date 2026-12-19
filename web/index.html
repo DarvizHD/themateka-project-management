@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Тематека — тематическая сортировка документов</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">К рабочей области</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="Тематека, главная">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="/assets/icons.svg#brand"/></svg></span>
+        <span>тематека<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="navigation" aria-label="Рабочая область">
+        <a href="#sort" data-view="sort" aria-current="page">Сортировка</a>
+        <a href="#train" data-view="train">Обучение</a>
+      </nav>
+      <a href="/docs" class="api-link" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="/assets/icons.svg#code"/></svg> API <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell" id="workspace" tabindex="-1">
+    <section id="sort-view" aria-labelledby="sort-heading">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> ИНСТРУМЕНТ ДЛЯ ТЕКСТОВ</div>
+          <h1 id="sort-heading">Документы<br> <em>по темам.</em></h1>
+          <p>Загрузите архив с текстами. Тематека найдёт близкие по содержанию документы и разложит их по папкам.</p>
+        </div>
+        <img class="hero-art" src="/assets/hero.svg" alt="" width="510" height="294">
+      </div>
+
+      <div class="work-grid">
+        <section class="card upload-card" aria-labelledby="upload-title">
+          <div class="section-label"><span class="step">01</span> ВХОДНЫЕ ДАННЫЕ</div>
+          <h2 id="upload-title">Загрузите архив</h2>
+          <p class="muted card-desc">Поддерживаются текстовые файлы .txt и .md внутри ZIP.</p>
+          <div class="drop-zone" id="sort-drop">
+            <svg class="drop-icon" aria-hidden="true"><use href="/assets/icons.svg#upload"/></svg>
+            <strong>Перетащите ZIP сюда</strong>
+            <span>или <button class="text-action" id="sort-pick" type="button">выберите файл</button></span>
+            <small>До 10 МиБ · до 200 документов</small>
+          </div>
+          <input type="file" id="sort-file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+          <div id="sort-selection" class="selection" hidden></div>
+          <p id="sort-status" class="message" role="status" aria-live="polite" hidden></p>
+          <div class="action-row">
+            <button type="button" class="button primary" id="sort-submit" disabled><svg aria-hidden="true"><use href="/assets/icons.svg#spark"/></svg> Распределить тексты <span aria-hidden="true">→</span></button>
+            <button type="button" class="button secondary" id="sort-demo"><svg aria-hidden="true"><use href="/assets/icons.svg#flask"/></svg> Попробовать пример</button>
+          </div>
+        </section>
+
+        <aside class="card model-card" aria-labelledby="model-title">
+          <div class="section-label"><span class="model-icon"><svg aria-hidden="true"><use href="/assets/icons.svg#layers"/></svg></span> ТЕМАТИЧЕСКАЯ МОДЕЛЬ</div>
+          <h2 id="model-title">Активная модель</h2>
+          <div id="model-preview" aria-live="polite"><p class="muted">Загружаем состояние модели…</p></div>
+          <a class="subtle-link" href="#train">Управление моделью <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+
+      <section id="results" class="results" aria-labelledby="result-title" hidden>
+        <div class="results-heading">
+          <div><div class="section-label"><span class="step">02</span> ВЫХОДНЫЕ ДАННЫЕ</div><h2 id="result-title" tabindex="-1">Результаты сортировки</h2><p class="muted" id="result-meta"></p></div>
+          <button type="button" class="button primary" id="download"><svg aria-hidden="true"><use href="/assets/icons.svg#download"/></svg> Скачать ZIP</button>
+        </div>
+        <p id="download-status" class="message" role="status" aria-live="polite" hidden></p>
+        <div id="result-totals" class="stats"></div>
+        <div class="result-grid">
+          <section class="card result-card" aria-labelledby="topics-title"><h3 id="topics-title">Распределение по темам</h3><div id="distribution" class="distribution"></div></section>
+          <section class="card result-card files-card" aria-labelledby="files-title">
+            <div class="table-heading"><h3 id="files-title">Документы</h3><label> <span class="sr-only">Фильтр по теме</span><select id="topic-filter"></select></label></div>
+            <div class="table-scroll" tabindex="0" aria-label="Таблица документов"><table><thead><tr><th scope="col">Файл</th><th scope="col">Тема</th><th scope="col" title="Вес выбранной темы среди тем документа, не вероятность">Вес темы</th></tr></thead><tbody id="result-rows"></tbody></table></div>
+            <p class="muted small">Вес темы показывает её долю среди тем документа. Это не вероятность правильной сортировки.</p>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <section id="train-view" aria-labelledby="train-heading" hidden>
+      <div class="hero training-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> ДАННЫЕ И МОДЕЛЬ</div>
+          <h1 id="train-heading">Обучение<br> <em>на своих текстах.</em></h1>
+          <p>Подготовьте набор разных документов. Модель выделит заданное число тем по словам, которые часто встречаются вместе.</p>
+        </div>
+        <img class="hero-art" src="/assets/hero.svg" alt="" width="510" height="294">
+      </div>
+      <div class="work-grid">
+        <section class="card upload-card" aria-labelledby="corpus-title">
+          <div class="section-label"><span class="step">01</span> КОРПУС ДОКУМЕНТОВ</div>
+          <h2 id="corpus-title">Подготовьте данные</h2>
+          <p class="muted card-desc">Сначала проверим архив и исключим дубликаты и слишком короткие тексты.</p>
+          <div class="drop-zone" id="train-drop">
+            <svg class="drop-icon" aria-hidden="true"><use href="/assets/icons.svg#upload"/></svg>
+            <strong>Перетащите ZIP с корпусом</strong>
+            <span>или <button class="text-action" id="train-pick" type="button">выберите файл</button></span>
+            <small>.txt, .md · до 10 МиБ · до 200 документов</small>
+          </div>
+          <input type="file" id="train-file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+          <div id="train-selection" class="selection" hidden></div>
+          <p id="train-status" class="message" role="status" aria-live="polite" hidden></p>
+          <div class="action-row">
+            <button type="button" class="button primary" id="inspect" disabled><svg aria-hidden="true"><use href="/assets/icons.svg#search"/></svg> Проверить корпус</button>
+            <a class="button secondary" href="/api/examples/training.zip" download><svg aria-hidden="true"><use href="/assets/icons.svg#download"/></svg> Скачать пример корпуса</a>
+          </div>
+          <section id="training-options" class="training-options" aria-labelledby="prepare-title" hidden>
+            <div class="section-label"><span class="step">02</span> ПАРАМЕТРЫ</div>
+            <h3 id="prepare-title" tabindex="-1">К обучению</h3>
+            <div id="corpus-stats" class="stats"></div>
+            <p id="corpus-details" class="muted small"></p>
+            <form id="training-form">
+              <label for="topic-count">Количество тем</label>
+              <div class="action-row"><input id="topic-count" type="number" min="2" max="12" step="1" required aria-describedby="topic-hint"><button type="submit" id="train-submit" class="button primary"><svg aria-hidden="true"><use href="/assets/icons.svg#spark"/></svg> Обучить модель</button></div>
+              <p id="topic-hint" class="muted small"></p>
+            </form>
+            <p id="fit-status" class="message fit-message" role="status" aria-live="polite" hidden></p>
+          </section>
+        </section>
+
+        <aside class="card model-card" aria-labelledby="manage-title">
+          <div class="section-label"><span class="model-icon"><svg aria-hidden="true"><use href="/assets/icons.svg#layers"/></svg></span> ТЕМАТИЧЕСКАЯ МОДЕЛЬ</div>
+          <h2 id="manage-title">Активная модель</h2>
+          <div id="model-details" aria-live="polite"><p class="muted">Загружаем состояние модели…</p></div>
+          <p id="reset-status" class="message" role="status" aria-live="polite" hidden></p>
+          <button id="reset-open" type="button" class="button secondary" hidden>Вернуть стартовую модель</button>
+          <dialog id="reset-dialog" aria-labelledby="reset-title">
+            <h3 id="reset-title">Вернуть стартовую модель?</h3>
+            <p class="muted">Текущая обученная модель будет заменена. Чтобы снова использовать её темы, потребуется повторное обучение.</p>
+            <form method="dialog" class="action-row"><button class="button secondary" value="cancel" autofocus>Отмена</button><button class="button primary" value="confirm">Заменить</button></form>
+          </dialog>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>тематека<span class="brand-dot">.</span> <span class="muted">/ учебный проект</span></span><span class="muted">TF‑IDF · NMF · тематическое моделирование</span></footer>
+</body>
+</html>
