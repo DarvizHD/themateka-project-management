@@ -1,0 +1,177 @@
+{
+  "tasks": [
+    {
+      "id": "PM-01",
+      "expected": 2.0,
+      "variance": 0.1111111111111111,
+      "earliest_start": 0,
+      "earliest_finish": 2.0,
+      "latest_finish": 2.0,
+      "latest_start": 0.0,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "PM-02",
+      "expected": 2.0,
+      "variance": 0.1111111111111111,
+      "earliest_start": 2.0,
+      "earliest_finish": 4.0,
+      "latest_finish": 4.0,
+      "latest_start": 2.0,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "PM-03",
+      "expected": 2.0,
+      "variance": 0.1111111111111111,
+      "earliest_start": 4.0,
+      "earliest_finish": 6.0,
+      "latest_finish": 6.0,
+      "latest_start": 4.0,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "DEV-01",
+      "expected": 3.0,
+      "variance": 0.4444444444444444,
+      "earliest_start": 6.0,
+      "earliest_finish": 9.0,
+      "latest_finish": 9.0,
+      "latest_start": 6.0,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "DEV-02",
+      "expected": 1.5,
+      "variance": 0.1111111111111111,
+      "earliest_start": 6.0,
+      "earliest_finish": 7.5,
+      "latest_finish": 9.0,
+      "latest_start": 7.5,
+      "slack": 1.5,
+      "critical": false
+    },
+    {
+      "id": "QA-01",
+      "expected": 3.0,
+      "variance": 0.4444444444444444,
+      "earliest_start": 9.0,
+      "earliest_finish": 12.0,
+      "latest_finish": 12.0,
+      "latest_start": 9.0,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "QA-02",
+      "expected": 2.0,
+      "variance": 0.1111111111111111,
+      "earliest_start": 9.0,
+      "earliest_finish": 11.0,
+      "latest_finish": 12.0,
+      "latest_start": 10.0,
+      "slack": 1.0,
+      "critical": false
+    },
+    {
+      "id": "OPS-01",
+      "expected": 2.0,
+      "variance": 0.1111111111111111,
+      "earliest_start": 6.0,
+      "earliest_finish": 8.0,
+      "latest_finish": 12.0,
+      "latest_start": 10.0,
+      "slack": 4.0,
+      "critical": false
+    },
+    {
+      "id": "PM-04",
+      "expected": 1.5,
+      "variance": 0.1111111111111111,
+      "earliest_start": 6.0,
+      "earliest_finish": 7.5,
+      "latest_finish": 12.0,
+      "latest_start": 10.5,
+      "slack": 4.5,
+      "critical": false
+    },
+    {
+      "id": "PM-05",
+      "expected": 1.5,
+      "variance": 0.1111111111111111,
+      "earliest_start": 9.0,
+      "earliest_finish": 10.5,
+      "latest_finish": 12.0,
+      "latest_start": 10.5,
+      "slack": 1.5,
+      "critical": false
+    },
+    {
+      "id": "REL-01",
+      "expected": 1.5,
+      "variance": 0.1111111111111111,
+      "earliest_start": 12.0,
+      "earliest_finish": 13.5,
+      "latest_finish": 13.5,
+      "latest_start": 12.0,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "PM-06",
+      "expected": 3.0,
+      "variance": 0.4444444444444444,
+      "earliest_start": 13.5,
+      "earliest_finish": 16.5,
+      "latest_finish": 16.5,
+      "latest_start": 13.5,
+      "slack": 0,
+      "critical": true
+    }
+  ],
+  "topological_order": [
+    "PM-01",
+    "PM-02",
+    "PM-03",
+    "DEV-01",
+    "DEV-02",
+    "OPS-01",
+    "PM-04",
+    "PM-05",
+    "QA-01",
+    "QA-02",
+    "REL-01",
+    "PM-06"
+  ],
+  "total_person_hours": 25.0,
+  "by_role": {
+    "analyst": 12.0,
+    "backend": 4.5,
+    "devops": 2.0,
+    "qa": 6.5
+  },
+  "ideal_parallel_hours": 16.5,
+  "single_author_hours": 25.0,
+  "critical_paths": [
+    [
+      "PM-01",
+      "PM-02",
+      "PM-03",
+      "DEV-01",
+      "QA-01",
+      "REL-01",
+      "PM-06"
+    ]
+  ],
+  "critical_path_sigma_hours": [
+    1.3333333333333333
+  ],
+  "basis": "Учебный план 14–18.12.2026, не фактический табель. Работа в GitHub начата 19.12.2026.",
+  "hours_per_day": 8,
+  "ideal_parallel_workdays": 2.0625,
+  "single_author_workdays": 3.125
+}
