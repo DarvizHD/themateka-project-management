@@ -153,3 +153,15 @@ def test_inspect_train_and_reset(page):
     page.get_by_role('button', name='Заменить').click()
     expect(page.locator('#reset-status')).to_contain_text('Стартовая модель восстановлена')
     expect(page.locator('#model-details .topic-list li')).to_have_count(4)
+
+
+def test_demo_network_error_allows_successful_retry(page):
+    page.route('**/api/examples/sort.zip', lambda route: route.abort('failed'))
+    page.get_by_role('button', name='Попробовать пример').click()
+    expect(page.locator('#sort-status')).to_be_visible()
+    expect(page.get_by_role('button', name='Попробовать пример')).to_be_enabled()
+    expect(page.locator('#results')).to_be_hidden()
+    page.unroute('**/api/examples/sort.zip')
+    page.get_by_role('button', name='Попробовать пример').click()
+    expect(page.locator('#result-rows tr')).to_have_count(9)
+    expect(page.locator('#sort-status')).to_be_hidden()
