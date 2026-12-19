@@ -9,10 +9,10 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from .archives import MAX_UPLOAD, read_archive
+from .archives import EXTENSIONS, MAX_DOCS, MAX_ENTRIES, MAX_TEXT, MAX_TOTAL, MAX_UPLOAD, read_archive
 from .domain.model import MAX_TOPICS, MIN_TOPICS
 from .errors import UserError
-from .schemas import CorpusInspection, ModelInfo, SortResponse
+from .schemas import CorpusInspection, HealthInfo, ModelInfo, ServiceLimits, SortResponse
 from .service import ExportCache, Workspace, example_archive
 from .storage import ModelStore
 
@@ -90,6 +90,19 @@ def create_app(model_path: Path | None = None, exports: ExportCache | None = Non
     @app.get("/api/model", summary="Состояние активной модели", response_model=ModelInfo)
     def model(request: Request):
         return request.app.state.workspace.model.info()
+
+    @app.get("/api/health", summary="Готовность приложения", response_model=HealthInfo)
+    def health(request: Request, response: Response):
+        active = request.app.state.workspace.model
+        response.headers["Cache-Control"] = "no-store"
+        return {"status": "ok", "model_version": active.version, "model_source": active.source}
+
+    @app.get("/api/limits", summary="Ограничения входных данных", response_model=ServiceLimits)
+    def limits(response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        return {"max_upload_bytes": MAX_UPLOAD, "max_document_bytes": MAX_TEXT,
+                "max_total_bytes": MAX_TOTAL, "max_documents": MAX_DOCS, "max_entries": MAX_ENTRIES,
+                "min_topics": MIN_TOPICS, "max_topics": MAX_TOPICS, "extensions": sorted(EXTENSIONS)}
 
     @app.get("/api/examples/sort.zip", summary="Пример для сортировки", response_class=Response, responses=ZIP_RESPONSE)
     def demo_archive():

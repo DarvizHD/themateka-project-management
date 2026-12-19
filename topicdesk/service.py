@@ -1,6 +1,7 @@
 from collections import Counter, OrderedDict
 from dataclasses import asdict
 import json
+from math import isfinite
 from threading import Lock
 from time import monotonic
 from uuid import uuid4
@@ -80,6 +81,11 @@ class ExportCache:
     """Short-lived downloads for the browser; direct API downloads are stateless."""
 
     def __init__(self, ttl=EXPORT_TTL, max_bytes=EXPORT_MAX_BYTES, max_items=EXPORT_MAX_ITEMS, clock=monotonic):
+        if isinstance(ttl, bool) or not isinstance(ttl, (int, float)) or not isfinite(ttl) or ttl <= 0:
+            raise ValueError("ttl must be a positive finite number")
+        for name, value in (("max_bytes", max_bytes), ("max_items", max_items)):
+            if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+                raise ValueError(f"{name} must be a positive integer")
         self.ttl, self.max_bytes, self.max_items, self.clock = ttl, max_bytes, max_items, clock
         self._entries: OrderedDict[str, tuple[float, bytes]] = OrderedDict()
         self._size = 0

@@ -5,6 +5,23 @@ from pydantic import BaseModel, Field
 ModelSource = Literal["builtin", "custom"]
 
 
+class HealthInfo(BaseModel):
+    status: Literal["ok"]
+    model_version: str
+    model_source: ModelSource
+
+
+class ServiceLimits(BaseModel):
+    max_upload_bytes: int
+    max_document_bytes: int
+    max_total_bytes: int
+    max_documents: int
+    max_entries: int
+    min_topics: int
+    max_topics: int
+    extensions: list[str]
+
+
 class TopicInfo(BaseModel):
     id: str
     label: str
